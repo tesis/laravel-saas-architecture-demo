@@ -1,3 +1,5 @@
+import type { Harvest } from './harvest'
+
 export type PlantingStatus = 'active' | 'ended'
 export type PlantingOutcome = 'harvested' | 'failed' | 'removed'
 export type HarvestType = 'single' | 'continuous'
@@ -17,4 +19,5 @@ export interface Planting {
   outcome: PlantingOutcome | null
   planted_at: string | null
   ended_at: string | null
+  harvests?: Harvest[]
 }

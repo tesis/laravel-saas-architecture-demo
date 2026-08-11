@@ -23,6 +23,7 @@ class PlantingResource extends JsonResource
             'outcome' => $this->outcome,
             'planted_at' => $this->planted_at?->toDateString(),
             'ended_at' => $this->ended_at?->toDateString(),
+            'harvests' => HarvestResource::collection($this->whenLoaded('harvests')),
         ];
     }
 }
