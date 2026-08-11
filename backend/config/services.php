@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Placeholders only — see App\Providers\PlantHealth\ExampleExternalPlantHealthProvider.
+    // Unset in this repo; the demo runs entirely on FakePlantHealthProvider instead.
+    'plant_health' => [
+        'url' => env('PLANT_HEALTH_API_URL', 'https://example-plant-health-provider.test'),
+        'key' => env('PLANT_HEALTH_API_KEY'),
+    ],
+
 ];

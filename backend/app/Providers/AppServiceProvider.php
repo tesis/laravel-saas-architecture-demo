@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Models\GardenPlanting;
 use App\Policies\PlantingPolicy;
+use App\Providers\PlantHealth\FakePlantHealthProvider;
+use App\Providers\PlantHealth\PlantHealthProviderInterface;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -14,7 +16,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // FakePlantHealthProvider is the only provider wired up by default —
+        // see App\Providers\PlantHealth\ExampleExternalPlantHealthProvider
+        // for how a real provider would be bound here instead, reading its
+        // URL/key from config('services.plant_health').
+        $this->app->bind(PlantHealthProviderInterface::class, FakePlantHealthProvider::class);
     }
 
     /**
