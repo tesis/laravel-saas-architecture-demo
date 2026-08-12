@@ -51,6 +51,11 @@ class GardenPlanting extends Model
         return $this->hasMany(Harvest::class);
     }
 
+    public function plantProblems(): HasMany
+    {
+        return $this->hasMany(PlantProblem::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === PlantingStatus::Active;

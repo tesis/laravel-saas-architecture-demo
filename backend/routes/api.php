@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\PlantingController;
+use App\Http\Controllers\PlantProblemController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('plantings/{planting}/harvests', [HarvestController::class, 'index']);
     Route::post('plantings/{planting}/harvests', [HarvestController::class, 'store']);
+
+    Route::post('plantings/{planting}/plant-problems', [PlantProblemController::class, 'store']);
+    Route::get('plant-problems/{plantProblem}', [PlantProblemController::class, 'show']);
+    Route::post('plant-problems/{plantProblem}/confirm', [PlantProblemController::class, 'confirm']);
 });
