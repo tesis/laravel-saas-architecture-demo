@@ -1,16 +1,23 @@
 # Laravel SaaS Architecture Demo
 
-This repository is a simplified technical showcase based on architectural
-patterns I use while building production SaaS applications such as Terali. It
-demonstrates Laravel API architecture, domain modelling, DTOs, background
-jobs, provider abstractions, automated testing and Vue 3 integration. It
-intentionally excludes proprietary Terali business logic and production data.
+Copyright © 2026 Tereza Simčič. All rights reserved.
 
-**This is not the Terali source code.** It's a from-scratch, independently
-runnable implementation of a small, realistic domain slice — planting
-lifecycle, harvest recording, and plant-problem identification through an
-external-provider abstraction — written to demonstrate how I structure a
-Laravel + Vue SaaS feature, not to reproduce any specific product.
+This repository is a simplified technical showcase, inspired by patterns and
+lessons from production SaaS development — including work on applications
+such as Terali. It demonstrates Laravel API architecture, domain modelling,
+DTOs, background jobs, provider abstractions, automated testing and Vue 3
+integration.
+
+**This is not a direct extract of Terali's production code, and it is not
+open source.** It's a from-scratch, independently runnable implementation of
+a small, realistic domain slice — planting lifecycle, harvest recording, and
+plant-problem identification through an external-provider abstraction —
+written to demonstrate how I structure a Laravel + Vue SaaS feature, not to
+reproduce any specific product. It intentionally excludes proprietary product
+logic, real provider configuration, and any production data.
+
+No license is granted to use, copy, modify, or distribute this code. It is
+shared publicly for evaluation/portfolio purposes only.
 
 ## What this demonstrates
 
@@ -30,7 +37,7 @@ See `docs/architecture.md` for the request-flow diagram and
 ## Stack
 
 - **Backend**: PHP 8.3, Laravel, Sanctum (API tokens), SQLite (demo default)
-- **Frontend**: Vue 3 (Composition API, `<script setup>`), TypeScript, Vite, Pinia (scaffolded, minimal use), Vitest
+- **Frontend**: Vue 3 (Composition API, `<script setup>`), TypeScript, Vite, Vitest
 - **CI**: GitHub Actions — PHPUnit + Vue type-check/build/test
 
 ## Feature walkthrough
@@ -54,6 +61,11 @@ See `docs/architecture.md` for the request-flow diagram and
    never auto-accepted.
 
 Full endpoint list in `docs/api.md`.
+
+<p align="center">
+  <img src="docs/screenshots/planting-harvest.jpg" alt="Recording a harvest for an active planting" width="49%">
+  <img src="docs/screenshots/plant-diagnosis.jpg" alt="Top-3 ranked plant-problem suggestions awaiting confirmation" width="49%">
+</p>
 
 ## Setup
 

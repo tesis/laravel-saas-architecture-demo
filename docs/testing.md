@@ -43,8 +43,9 @@ flow, not incidental behavior:
 - `test_ending_a_planting_preserves_harvest_history` — ending never deletes
   or mutates prior `Harvest` rows.
 - `test_unauthorized_user_cannot_mutate_another_users_planting` /
-  `..._cannot_view_...` — `PlantingPolicy` enforced on every mutating and
-  read endpoint.
+  `..._cannot_view_...` / `test_listing_plantings_only_returns_the_authenticated_users_own`
+  — `PlantingPolicy` and per-user scoping enforced on every mutating,
+  single-resource, and list endpoint.
 - `test_plant_health_provider_result_is_normalized_correctly` — suggestions
   are always ≤3, ranked by descending confidence, with a consistent shape
   regardless of the provider.

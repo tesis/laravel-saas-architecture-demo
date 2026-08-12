@@ -67,9 +67,9 @@ columns, never merged into one. Two consequences fall out of that:
   UI is expected to force a manual choice when
   `PlantProblem::requiresManualReview()` is true.
 - If a user corrects the AI, that correction is visible *as* a correction —
-  you can always compare what the provider guessed against what was actually
-  true, which is useful both for the user (trust) and for anyone later
-  auditing provider accuracy.
+  the original suggestion and the confirmed value both stay on the record,
+  which is what makes the confirmation trustworthy to the user in the first
+  place: nothing is silently rewritten.
 
 ## Why domain history records are immutable where appropriate
 

@@ -96,4 +96,17 @@ class PlantingLifecycleTest extends TestCase
             ->getJson("/api/plantings/{$planting->id}")
             ->assertStatus(403);
     }
+
+    public function test_listing_plantings_only_returns_the_authenticated_users_own(): void
+    {
+        $user = User::factory()->create();
+        $stranger = User::factory()->create();
+        GardenPlanting::factory()->for($user)->create();
+        GardenPlanting::factory()->for($stranger)->create();
+
+        $response = $this->actingAs($user, 'sanctum')->getJson('/api/plantings');
+
+        $response->assertOk();
+        $this->assertCount(1, $response->json('data'));
+    }
 }
